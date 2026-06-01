@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- saved from url=(0053)file:///C:/Users/simon/Downloads/immobilien-todo.html -->
-<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-
+<html lang="de">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Immobilien To-Do</title>
-<link rel="stylesheet" href="./Immobilien To-Do_files/tabler-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -178,10 +178,7 @@ table.ptable td:not(:first-child){text-align:center}
   <div id="err-container"></div>
 
   <!-- Stats -->
-  <div class="stats-row" id="stats">
-    <div class="stat-card"><div class="stat-icon red"><i class="ti ti-circle-dot"></i></div><div class="stat-info"><div class="stat-num" style="color:#dc2626">1</div><div class="stat-label">Offen</div></div></div>
-    <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-progress"></i></div><div class="stat-info"><div class="stat-num" style="color:#d97706">0</div><div class="stat-label">In Bearbeitung</div></div></div>
-    <div class="stat-card"><div class="stat-icon green"><i class="ti ti-circle-check"></i></div><div class="stat-info"><div class="stat-num" style="color:#16a34a">0</div><div class="stat-label">Erledigt</div></div></div></div>
+  <div class="stats-row" id="stats"></div>
 
   <!-- Task list header -->
   <div class="section-header">
@@ -193,26 +190,9 @@ table.ptable td:not(:first-child){text-align:center}
     </div>
   </div>
 
-  <div id="task-list" class="task-list"><div class="task-card" onclick="openDetail(&#39;mpv39mp7m89n3&#39;)">
-      <div class="task-card-accent accent-offen"></div>
-      <div class="task-card-body">
-        <div class="task-title">Besprechung to do's</div>
-        <div class="task-meta">
-          <span class="badge bc-s">Sonstiges: Treffen</span>
-          <span class="badge bs-o">Offen</span>
-          <span class="person-chip pc-caro"><span class="dot"></span>Caro</span><span class="person-chip pc-simon"><span class="dot"></span>Simon</span>
-          <span class="dl ov"><i class="ti ti-calendar" style="font-size:11px"></i>01.06.2026 ⚠</span>
-          
-          
-        </div>
-      </div>
-      <div class="task-card-right" onclick="event.stopPropagation()">
-        <div class="task-actions">
-          <button class="btn-icon" onclick="openEdit(&#39;mpv39mp7m89n3&#39;)" title="Bearbeiten"><i class="ti ti-edit"></i></button>
-          <button class="btn-icon" onclick="confirmDelete(&#39;mpv39mp7m89n3&#39;)" title="Löschen"><i class="ti ti-trash"></i></button>
-        </div>
-      </div>
-    </div></div>
+  <div id="task-list" class="task-list">
+    <div class="loading-state"><i class="ti ti-loader spinning" style="font-size:24px;display:block;margin:0 auto 12px"></i>Verbinde mit Google Sheets...</div>
+  </div>
 
   <!-- Person overview table -->
   <div class="person-table-wrap">
@@ -230,31 +210,9 @@ table.ptable td:not(:first-child){text-align:center}
           <th>Gesamt</th>
         </tr>
       </thead>
-      <tbody id="person-table-body"><tr>
-      <td><div class="person-name-cell"><div class="person-avatar av-lukas">LU</div><strong>Lukas</strong></div></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td style="font-weight:600;color:#555">—</td>
-    </tr><tr>
-      <td><div class="person-name-cell"><div class="person-avatar av-caro">CA</div><strong>Caro</strong></div></td>
-      <td><span class="count-pill cp-o">1</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td style="font-weight:600;color:#555">1</td>
-    </tr><tr>
-      <td><div class="person-name-cell"><div class="person-avatar av-simon">SI</div><strong>Simon</strong></div></td>
-      <td><span class="count-pill cp-o">1</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td style="font-weight:600;color:#555">1</td>
-    </tr><tr>
-      <td><div class="person-name-cell"><div class="person-avatar av-miriam">MI</div><strong>Miriam</strong></div></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td><span class="cp-zero">—</span></td>
-      <td style="font-weight:600;color:#555">—</td>
-    </tr></tbody>
+      <tbody id="person-table-body">
+        <tr><td colspan="5" style="text-align:center;color:#bbb;padding:1.5rem;font-size:13px">Wird geladen...</td></tr>
+      </tbody>
     </table>
   </div>
 
@@ -495,7 +453,7 @@ function openDetail(id){
         </select>
       </div>
       <hr class="divider">
-      <div class="sec-label"><i class="ti ti-message" style="font-size:13px"></i>Kommentare (${(t.comments||[]).length})</div>
+      <div class="sec-label"><i class="ti ti-message" style="font-size:13px"></i><span class="sec-label-comments">Kommentare (${(t.comments||[]).length})</span></div>
       <div id="d-comments">${renderComments(t)}</div>
       <div class="row-input">
         <select id="d-ca" style="width:100px">${PERSONS.map(p=>`<option>${p}</option>`).join('')}</select>
@@ -520,10 +478,27 @@ function openDetail(id){
 
 function renderComments(t){
   if(!(t.comments||[]).length)return'<div style="font-size:13px;color:#bbb;padding:2px 0 10px">Noch keine Kommentare</div>';
-  return(t.comments||[]).map(c=>`<div class="comment">
-    <div class="comment-author">${personChip(c.author)} <span style="font-weight:400;color:#aaa;font-size:11px;margin-left:4px">${new Date(c.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div>
+  return(t.comments||[]).map((c,i)=>`<div class="comment">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div class="comment-author">${personChip(c.author)} <span style="font-weight:400;color:#aaa;font-size:11px;margin-left:4px">${new Date(c.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div>
+      <button class="btn-icon" onclick="removeComment('${t.id}',${i})" title="Kommentar löschen" style="font-size:13px;flex-shrink:0;color:#ddd"><i class="ti ti-trash"></i></button>
+    </div>
     <div class="comment-text">${escH(c.text)}</div>
   </div>`).join('');
+}
+
+async function removeComment(id,idx){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  if(!confirm('Kommentar wirklich löschen?'))return;
+  t.comments.splice(idx,1);
+  setSyncing(true,'Speichern...');showErr('');
+  try{
+    await apiCall({action:'saveTask',task:JSON.stringify(t)});
+    document.getElementById('d-comments').innerHTML=renderComments(t);
+    const lbl=document.querySelector('.sec-label-comments');
+    if(lbl)lbl.textContent=`Kommentare (${t.comments.length})`;
+  }catch(e){showErr('Fehler: '+e.message);t.comments.splice(idx,0,t.comments[idx]);}
+  setSyncing(false);
 }
 
 function renderAttachments(t){
@@ -554,6 +529,8 @@ async function addComment(id){
     await apiCall({action:'saveTask',task:JSON.stringify(t)});
     document.getElementById('d-ct').value='';
     document.getElementById('d-comments').innerHTML=renderComments(t);
+    const lbl=document.querySelector('.sec-label-comments');
+    if(lbl)lbl.textContent=`Kommentare (${t.comments.length})`;
   }catch(e){showErr('Fehler: '+e.message);t.comments.pop();}
   setSyncing(false);
 }
@@ -583,6 +560,5 @@ async function removeAttachment(id,idx){
 
 loadTasks();
 </script>
-
-
-</body></html>
+</body>
+</html>
