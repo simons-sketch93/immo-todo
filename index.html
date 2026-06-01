@@ -53,7 +53,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-seri
 .task-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
 .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:0.01em}
 /* category badges */
-.bc-b{background:#EEEDFE;color:#4338ca}
+.bc-a{background:#E0F2FE;color:#075985}
+.bc-f{background:#F3E8FF;color:#6b21a8}
 .bc-g{background:#E1F5EE;color:#065f46}
 .bc-m{background:#FEF3C7;color:#92400e}
 .bc-s{background:#F3F4F6;color:#374151}
@@ -164,7 +165,7 @@ table.ptable td:not(:first-child){text-align:center}
     <div class="topbar-logo"><i class="ti ti-building-estate"></i></div>
     <div>
       <div class="topbar-title">Immobilien To-Do</div>
-      <div class="topbar-sub">Familie Büdenbender</div>
+      <div class="topbar-sub">Sommer &amp; Landmann</div>
     </div>
   </div>
   <div class="topbar-right">
@@ -186,7 +187,7 @@ table.ptable td:not(:first-child){text-align:center}
     <div class="filters">
       <select id="fs" onchange="renderAll()"><option value="">Alle Status</option><option value="offen">Offen</option><option value="bearbeitung">In Bearbeitung</option><option value="erledigt">Erledigt</option></select>
       <select id="fp" onchange="renderAll()"><option value="">Alle Personen</option><option>Lukas</option><option>Caro</option><option>Simon</option><option>Miriam</option></select>
-      <select id="fc" onchange="renderAll()"><option value="">Alle Kategorien</option><option>Büdenbender</option><option>GLS</option><option>Mieter</option><option>Sonstiges</option></select>
+      <select id="fc" onchange="renderAll()"><option value="">Alle Kategorien</option><option>Allgemein</option><option>Falkensteiner Weg</option><option>GLS</option><option>Mieter</option><option>Sonstiges</option></select>
     </div>
   </div>
 
@@ -223,7 +224,7 @@ table.ptable td:not(:first-child){text-align:center}
 <script>
 const API='https://script.google.com/macros/s/AKfycbwlOGMMHbz8cyFuBysK4mU_bhkYwD47QTRcyi7MN84aJEergELQG_YsB6hhBYX7YXZq/exec';
 const PERSONS=['Lukas','Caro','Simon','Miriam'];
-const CATS=['Büdenbender','GLS','Mieter','Sonstiges'];
+const CATS=['Allgemein','Falkensteiner Weg','GLS','Mieter','Sonstiges'];
 const STATUS_LIST=['offen','bearbeitung','erledigt'];
 const PERSON_COLOR={Lukas:'lukas',Caro:'caro',Simon:'simon',Miriam:'miriam'};
 let tasks=[];
@@ -276,7 +277,7 @@ function fmtDate(d){
   return dt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 function isOv(d,status){if(!d||status==='erledigt')return false;return new Date(d)<new Date();}
-function catClass(c){return'badge '+({Büdenbender:'bc-b',GLS:'bc-g',Mieter:'bc-m',Sonstiges:'bc-s'}[c]||'bc-s');}
+function catClass(c){return'badge '+({'Allgemein':'bc-a','Falkensteiner Weg':'bc-f',GLS:'bc-g',Mieter:'bc-m',Sonstiges:'bc-s'}[c]||'bc-s');}
 function statusClass(s){return'badge '+({offen:'bs-o',bearbeitung:'bs-b',erledigt:'bs-e'}[s]||'bs-o');}
 function statusLabel(s){return s==='bearbeitung'?'In Bearbeitung':s.charAt(0).toUpperCase()+s.slice(1);}
 function personChip(p){
