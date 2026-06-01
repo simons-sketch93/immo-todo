@@ -1,114 +1,275 @@
 <!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
+<!-- saved from url=(0053)file:///C:/Users/simon/Downloads/immobilien-todo.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Immobilien To-Do</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<link rel="stylesheet" href="./Immobilien To-Do_files/tabler-icons.min.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;min-height:100vh}
-.topbar{background:#fff;border-bottom:1px solid #e8e8e4;padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.topbar h1{font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+:root{
+  --lukas:#6366f1;--lukas-bg:#eef2ff;--lukas-border:#c7d2fe;
+  --caro:#ec4899;--caro-bg:#fdf2f8;--caro-border:#fbcfe8;
+  --simon:#10b981;--simon-bg:#ecfdf5;--simon-border:#a7f3d0;
+  --miriam:#f59e0b;--miriam-bg:#fffbeb;--miriam-border:#fde68a;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,sans-serif;background:#f8f7f5;color:#1a1a1a;min-height:100vh}
+/* TOPBAR */
+.topbar{background:#fff;border-bottom:1px solid #ebe9e4;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-brand{display:flex;align-items:center;gap:10px}
+.topbar-logo{width:34px;height:34px;background:#1a1a1a;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px}
+.topbar-title{font-size:15px;font-weight:700;letter-spacing:-0.3px}
+.topbar-sub{font-size:11px;color:#999;margin-top:1px}
 .topbar-right{display:flex;align-items:center;gap:8px}
-.sync-ind{font-size:12px;color:#888;display:flex;align-items:center;gap:5px}
-.container{max-width:780px;margin:0 auto;padding:1.5rem 1rem}
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
-.stat-card{background:#fff;border:1px solid #e8e8e4;border-radius:10px;padding:12px 16px;text-align:center}
-.stat-label{font-size:11px;color:#888;margin-bottom:4px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em}
-.stat-num{font-size:24px;font-weight:600}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
-.filters select{font-size:13px;padding:7px 10px;border:1px solid #e8e8e4;border-radius:8px;background:#fff;color:#1a1a1a;height:36px;cursor:pointer}
+.sync-ind{font-size:12px;color:#999;display:flex;align-items:center;gap:5px}
+/* LAYOUT */
+.container{max-width:820px;margin:0 auto;padding:2rem 1.25rem 4rem}
+/* STAT CARDS */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:2rem}
+.stat-card{background:#fff;border:1px solid #ebe9e4;border-radius:14px;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.stat-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.stat-icon.red{background:#fef2f2;color:#dc2626}
+.stat-icon.amber{background:#fffbeb;color:#d97706}
+.stat-icon.green{background:#f0fdf4;color:#16a34a}
+.stat-info{}
+.stat-num{font-size:26px;font-weight:700;line-height:1}
+.stat-label{font-size:11px;color:#999;margin-top:3px;font-weight:500}
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px}
+.section-title{font-size:13px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.06em}
+/* FILTERS */
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filters select{font-size:12px;padding:6px 10px;border:1px solid #ebe9e4;border-radius:8px;background:#fff;color:#333;height:34px;cursor:pointer;font-weight:500}
 .filters select:focus{outline:none;border-color:#aaa}
-.task-list{display:flex;flex-direction:column;gap:7px}
-.task-card{background:#fff;border:1px solid #e8e8e4;border-radius:10px;padding:13px 15px;cursor:pointer;transition:border-color 0.12s,box-shadow 0.12s}
-.task-card:hover{border-color:#ccc;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
-.task-card.done{opacity:0.55}
-.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.task-title{font-size:14px;font-weight:500;flex:1;line-height:1.45}
-.task-actions{display:flex;gap:2px;flex-shrink:0}
-.task-meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.badge{font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px}
-.bc-b{background:#EEEDFE;color:#3C3489}
-.bc-g{background:#E1F5EE;color:#085041}
-.bc-m{background:#FAEEDA;color:#633806}
-.bc-s{background:#F1EFE8;color:#444441}
-.bs-o{background:#FCEBEB;color:#791F1F}
-.bs-b{background:#FFF3E0;color:#7B4F00}
-.bs-e{background:#EAF3DE;color:#27500A}
-.bp{background:#f1f0ec;color:#555;font-size:11px;padding:3px 8px;border-radius:6px;font-weight:500}
-.dl{font-size:11px;color:#888;display:inline-flex;align-items:center;gap:3px}
-.dl.ov{color:#b91c1c;font-weight:600}
-.meta-icon{font-size:11px;color:#aaa;display:inline-flex;align-items:center;gap:3px}
-.empty{text-align:center;padding:3rem 1rem;color:#aaa;font-size:14px}
-.loading-state{text-align:center;padding:2.5rem;color:#aaa;font-size:14px}
-.err-bar{background:#FCEBEB;color:#791F1F;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
-.btn{border:none;border-radius:8px;padding:7px 14px;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:opacity 0.12s,background 0.12s}
+/* TASK CARDS */
+.task-list{display:flex;flex-direction:column;gap:8px;margin-bottom:2.5rem}
+.task-card{background:#fff;border:1px solid #ebe9e4;border-radius:14px;padding:0;cursor:pointer;transition:box-shadow 0.15s,border-color 0.15s;overflow:hidden;display:flex}
+.task-card:hover{border-color:#ccc;box-shadow:0 2px 12px rgba(0,0,0,0.07)}
+.task-card.done{opacity:0.5}
+.task-card-accent{width:4px;flex-shrink:0;border-radius:0}
+.task-card-body{flex:1;padding:14px 16px;min-width:0}
+.task-card-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;padding:12px 14px 12px 0;gap:8px;flex-shrink:0}
+.task-title{font-size:14px;font-weight:600;line-height:1.45;margin-bottom:8px;color:#111}
+.task-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:0.01em}
+/* category badges */
+.bc-b{background:#EEEDFE;color:#4338ca}
+.bc-g{background:#E1F5EE;color:#065f46}
+.bc-m{background:#FEF3C7;color:#92400e}
+.bc-s{background:#F3F4F6;color:#374151}
+/* status badges */
+.bs-o{background:#FEE2E2;color:#b91c1c}
+.bs-b{background:#FEF3C7;color:#92400e}
+.bs-e{background:#DCFCE7;color:#15803d}
+/* person chips */
+.person-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px 3px 6px;border-radius:20px;border:1.5px solid}
+.person-chip .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pc-lukas{background:var(--lukas-bg);color:var(--lukas);border-color:var(--lukas-border)}
+.pc-lukas .dot{background:var(--lukas)}
+.pc-caro{background:var(--caro-bg);color:var(--caro);border-color:var(--caro-border)}
+.pc-caro .dot{background:var(--caro)}
+.pc-simon{background:var(--simon-bg);color:var(--simon);border-color:var(--simon-border)}
+.pc-simon .dot{background:var(--simon)}
+.pc-miriam{background:var(--miriam-bg);color:var(--miriam);border-color:var(--miriam-border)}
+.pc-miriam .dot{background:var(--miriam)}
+.dl{font-size:11px;color:#888;display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.dl.ov{color:#dc2626;font-weight:700}
+.meta-icon{font-size:11px;color:#bbb;display:inline-flex;align-items:center;gap:3px}
+.task-actions{display:flex;gap:2px}
+/* accent colors for left border */
+.accent-offen{background:#fca5a5}
+.accent-bearbeitung{background:#fcd34d}
+.accent-erledigt{background:#86efac}
+/* BUTTONS */
+.btn{border:none;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all 0.12s;letter-spacing:-0.1px}
 .btn-primary{background:#1a1a1a;color:#fff}
 .btn-primary:hover{background:#333}
-.btn-primary:disabled{opacity:0.4;cursor:not-allowed}
-.btn-secondary{background:#fff;border:1px solid #e8e8e4;color:#1a1a1a}
-.btn-secondary:hover{background:#f5f5f3}
+.btn-primary:disabled{opacity:0.35;cursor:not-allowed}
+.btn-secondary{background:#fff;border:1px solid #ebe9e4;color:#333}
+.btn-secondary:hover{background:#f8f7f5}
 .btn-danger{background:#fff;border:1px solid #fca5a5;color:#b91c1c}
 .btn-danger:hover{background:#fef2f2}
-.btn-icon{background:none;border:none;cursor:pointer;color:#aaa;padding:4px 5px;border-radius:6px;font-size:15px;line-height:1}
-.btn-icon:hover{background:#f5f5f3;color:#333}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem}
-.modal{background:#fff;border-radius:14px;border:1px solid #e8e8e4;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:1.5rem;box-shadow:0 8px 32px rgba(0,0,0,0.12)}
-.modal h2{font-size:17px;font-weight:600;margin-bottom:1.25rem}
-.fg{margin-bottom:13px}
-.fg label{display:block;font-size:12px;color:#666;margin-bottom:4px;font-weight:500}
-.fg input,.fg select,.fg textarea{width:100%;padding:8px 10px;font-size:13px;border-radius:8px;border:1px solid #e8e8e4;background:#fff;color:#1a1a1a}
-.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#aaa}
-.fg textarea{resize:vertical;min-height:64px;line-height:1.5}
-.person-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.pbtn{border:1px solid #e8e8e4;background:#f5f5f3;border-radius:8px;padding:8px 4px;text-align:center;cursor:pointer;font-size:13px;font-weight:500;color:#555}
-.pbtn.on{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;font-weight:600}
+.btn-icon{background:none;border:none;cursor:pointer;color:#bbb;padding:5px;border-radius:7px;font-size:15px;line-height:1;transition:all 0.1s}
+.btn-icon:hover{background:#f3f4f6;color:#555}
+/* ERROR */
+.err-bar{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+/* EMPTY / LOADING */
+.empty{text-align:center;padding:3rem 1rem;color:#bbb;font-size:14px}
+.loading-state{text-align:center;padding:3rem;color:#bbb;font-size:14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinning{animation:spin 0.8s linear infinite;display:inline-block}
+/* PERSON TABLE */
+.person-table-wrap{background:#fff;border:1px solid #ebe9e4;border-radius:14px;overflow:hidden;margin-bottom:2rem}
+.person-table-header{padding:14px 20px 10px;border-bottom:1px solid #ebe9e4;display:flex;align-items:center;gap:8px}
+.person-table-header span{font-size:13px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.06em}
+table.ptable{width:100%;border-collapse:collapse}
+table.ptable th{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:0.05em;padding:10px 16px;text-align:left;background:#fafaf9;border-bottom:1px solid #ebe9e4}
+table.ptable th:not(:first-child){text-align:center}
+table.ptable td{padding:12px 16px;border-bottom:1px solid #f3f2ef;font-size:13px;vertical-align:middle}
+table.ptable tr:last-child td{border-bottom:none}
+table.ptable td:not(:first-child){text-align:center}
+.person-name-cell{display:flex;align-items:center;gap:10px}
+.person-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;border:2px solid}
+.av-lukas{background:var(--lukas-bg);color:var(--lukas);border-color:var(--lukas-border)}
+.av-caro{background:var(--caro-bg);color:var(--caro);border-color:var(--caro-border)}
+.av-simon{background:var(--simon-bg);color:var(--simon);border-color:var(--simon-border)}
+.av-miriam{background:var(--miriam-bg);color:var(--miriam);border-color:var(--miriam-border)}
+.count-pill{display:inline-block;min-width:26px;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:700;text-align:center}
+.cp-o{background:#FEE2E2;color:#b91c1c}
+.cp-b{background:#FEF3C7;color:#92400e}
+.cp-e{background:#DCFCE7;color:#15803d}
+.cp-zero{color:#ddd;font-weight:400}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:1rem;backdrop-filter:blur(3px)}
+.modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;padding:1.75rem;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.modal h2{font-size:18px;font-weight:700;margin-bottom:1.25rem;letter-spacing:-0.3px}
+.fg{margin-bottom:14px}
+.fg label{display:block;font-size:12px;color:#666;margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em}
+.fg input,.fg select,.fg textarea{width:100%;padding:9px 11px;font-size:13px;border-radius:9px;border:1.5px solid #ebe9e4;background:#fff;color:#1a1a1a;transition:border-color 0.12s}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#999}
+.fg textarea{resize:vertical;min-height:68px;line-height:1.55}
+.person-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pbtn{border:1.5px solid #e5e7eb;background:#f9fafb;border-radius:9px;padding:9px 4px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#555;transition:all 0.12s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pbtn .dot{width:8px;height:8px;border-radius:50%;background:#ddd;transition:background 0.12s}
+.pbtn.on-lukas{background:var(--lukas-bg);border-color:var(--lukas-border);color:var(--lukas)}.pbtn.on-lukas .dot{background:var(--lukas)}
+.pbtn.on-caro{background:var(--caro-bg);border-color:var(--caro-border);color:var(--caro)}.pbtn.on-caro .dot{background:var(--caro)}
+.pbtn.on-simon{background:var(--simon-bg);border-color:var(--simon-border);color:var(--simon)}.pbtn.on-simon .dot{background:var(--simon)}
+.pbtn.on-miriam{background:var(--miriam-bg);border-color:var(--miriam-border);color:var(--miriam)}.pbtn.on-miriam .dot{background:var(--miriam)}
 .modal-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;flex-wrap:wrap}
-.divider{border:none;border-top:1px solid #f0f0ec;margin:14px 0}
-.sec-label{font-size:11px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 8px;display:flex;align-items:center;gap:5px}
-.comment{background:#f8f8f6;border-radius:8px;padding:9px 11px;margin-bottom:5px}
-.comment-author{font-size:11px;font-weight:600;color:#888}
-.comment-text{font-size:13px;margin-top:3px;line-height:1.5}
-.attach-item{display:flex;align-items:center;gap:7px;font-size:13px;padding:6px 0;border-bottom:1px solid #f0f0ec}
-.attach-item a{color:#2563eb;text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.divider{border:none;border-top:1px solid #f0eeea;margin:16px 0}
+.sec-label{font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:0.06em;margin:0 0 10px;display:flex;align-items:center;gap:6px}
+.comment{background:#f9f8f6;border-radius:10px;padding:10px 12px;margin-bottom:6px}
+.comment-author{font-size:11px;font-weight:700;color:#888}
+.comment-text{font-size:13px;margin-top:3px;line-height:1.55;color:#1a1a1a}
+.attach-item{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid #f0eeea}
+.attach-item a{color:#4f46e5;text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .attach-item a:hover{text-decoration:underline}
 .row-input{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.row-input input,.row-input select{font-size:13px;padding:7px 10px;border:1px solid #e8e8e4;border-radius:8px;background:#fff;color:#1a1a1a}
-.row-input input:focus,.row-input select:focus{outline:none;border-color:#aaa}
-@keyframes spin{to{transform:rotate(360deg)}}
-.spinning{animation:spin 1s linear infinite;display:inline-block}
-@media(max-width:500px){.person-grid{grid-template-columns:repeat(2,1fr)}.modal{padding:1.1rem}}
+.row-input input,.row-input select{font-size:13px;padding:8px 10px;border:1.5px solid #ebe9e4;border-radius:9px;background:#fff;color:#1a1a1a;transition:border-color 0.12s}
+.row-input input:focus,.row-input select:focus{outline:none;border-color:#999}
+@media(max-width:600px){
+  .stats-row{grid-template-columns:1fr 1fr}
+  .stats-row .stat-card:last-child{grid-column:span 2}
+  .person-grid{grid-template-columns:repeat(2,1fr)}
+  .topbar{padding:0 1rem}
+  .container{padding:1.25rem 0.75rem 3rem}
+  table.ptable th,table.ptable td{padding:9px 10px}
+}
 </style>
 </head>
 <body>
+
 <div class="topbar">
-  <h1><i class="ti ti-building" style="font-size:19px;color:#555"></i>Immobilien To-Do</h1>
+  <div class="topbar-brand">
+    <div class="topbar-logo"><i class="ti ti-building-estate"></i></div>
+    <div>
+      <div class="topbar-title">Immobilien To-Do</div>
+      <div class="topbar-sub">Familie Büdenbender</div>
+    </div>
+  </div>
   <div class="topbar-right">
     <span class="sync-ind" id="sync-ind"></span>
-    <button class="btn btn-secondary" onclick="loadTasks()" style="padding:6px 10px" title="Aktualisieren"><i class="ti ti-refresh" style="font-size:16px"></i></button>
+    <button class="btn btn-secondary" onclick="loadTasks()" style="padding:7px 11px" title="Aktualisieren"><i class="ti ti-refresh" style="font-size:16px"></i></button>
     <button class="btn btn-primary" onclick="openCreate()"><i class="ti ti-plus" style="font-size:15px"></i>Neue Aufgabe</button>
   </div>
 </div>
+
 <div class="container">
   <div id="err-container"></div>
-  <div class="stats-row" id="stats"></div>
-  <div class="filters">
-    <select id="fs" onchange="renderList()"><option value="">Alle Status</option><option value="offen">Offen</option><option value="bearbeitung">In Bearbeitung</option><option value="erledigt">Erledigt</option></select>
-    <select id="fp" onchange="renderList()"><option value="">Alle Personen</option><option>Lukas</option><option>Caro</option><option>Simon</option><option>Miriam</option></select>
-    <select id="fc" onchange="renderList()"><option value="">Alle Kategorien</option><option>Büdenbender</option><option>GLS</option><option>Mieter</option><option>Sonstiges</option></select>
+
+  <!-- Stats -->
+  <div class="stats-row" id="stats">
+    <div class="stat-card"><div class="stat-icon red"><i class="ti ti-circle-dot"></i></div><div class="stat-info"><div class="stat-num" style="color:#dc2626">1</div><div class="stat-label">Offen</div></div></div>
+    <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-progress"></i></div><div class="stat-info"><div class="stat-num" style="color:#d97706">0</div><div class="stat-label">In Bearbeitung</div></div></div>
+    <div class="stat-card"><div class="stat-icon green"><i class="ti ti-circle-check"></i></div><div class="stat-info"><div class="stat-num" style="color:#16a34a">0</div><div class="stat-label">Erledigt</div></div></div></div>
+
+  <!-- Task list header -->
+  <div class="section-header">
+    <span class="section-title"><i class="ti ti-list-check" style="margin-right:5px;font-size:13px"></i>Aufgaben</span>
+    <div class="filters">
+      <select id="fs" onchange="renderAll()"><option value="">Alle Status</option><option value="offen">Offen</option><option value="bearbeitung">In Bearbeitung</option><option value="erledigt">Erledigt</option></select>
+      <select id="fp" onchange="renderAll()"><option value="">Alle Personen</option><option>Lukas</option><option>Caro</option><option>Simon</option><option>Miriam</option></select>
+      <select id="fc" onchange="renderAll()"><option value="">Alle Kategorien</option><option>Büdenbender</option><option>GLS</option><option>Mieter</option><option>Sonstiges</option></select>
+    </div>
   </div>
-  <div id="task-list" class="task-list"><div class="loading-state"><i class="ti ti-loader spinning" style="font-size:22px;display:block;margin:0 auto 10px"></i>Verbinde mit Google Sheets...</div></div>
+
+  <div id="task-list" class="task-list"><div class="task-card" onclick="openDetail(&#39;mpv39mp7m89n3&#39;)">
+      <div class="task-card-accent accent-offen"></div>
+      <div class="task-card-body">
+        <div class="task-title">Besprechung to do's</div>
+        <div class="task-meta">
+          <span class="badge bc-s">Sonstiges: Treffen</span>
+          <span class="badge bs-o">Offen</span>
+          <span class="person-chip pc-caro"><span class="dot"></span>Caro</span><span class="person-chip pc-simon"><span class="dot"></span>Simon</span>
+          <span class="dl ov"><i class="ti ti-calendar" style="font-size:11px"></i>01.06.2026 ⚠</span>
+          
+          
+        </div>
+      </div>
+      <div class="task-card-right" onclick="event.stopPropagation()">
+        <div class="task-actions">
+          <button class="btn-icon" onclick="openEdit(&#39;mpv39mp7m89n3&#39;)" title="Bearbeiten"><i class="ti ti-edit"></i></button>
+          <button class="btn-icon" onclick="confirmDelete(&#39;mpv39mp7m89n3&#39;)" title="Löschen"><i class="ti ti-trash"></i></button>
+        </div>
+      </div>
+    </div></div>
+
+  <!-- Person overview table -->
+  <div class="person-table-wrap">
+    <div class="person-table-header">
+      <i class="ti ti-users" style="font-size:16px;color:#999"></i>
+      <span>Übersicht nach Person</span>
+    </div>
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th>Person</th>
+          <th><span style="color:#b91c1c">Offen</span></th>
+          <th><span style="color:#d97706">In Bearbeitung</span></th>
+          <th><span style="color:#16a34a">Erledigt</span></th>
+          <th>Gesamt</th>
+        </tr>
+      </thead>
+      <tbody id="person-table-body"><tr>
+      <td><div class="person-name-cell"><div class="person-avatar av-lukas">LU</div><strong>Lukas</strong></div></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td style="font-weight:600;color:#555">—</td>
+    </tr><tr>
+      <td><div class="person-name-cell"><div class="person-avatar av-caro">CA</div><strong>Caro</strong></div></td>
+      <td><span class="count-pill cp-o">1</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td style="font-weight:600;color:#555">1</td>
+    </tr><tr>
+      <td><div class="person-name-cell"><div class="person-avatar av-simon">SI</div><strong>Simon</strong></div></td>
+      <td><span class="count-pill cp-o">1</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td style="font-weight:600;color:#555">1</td>
+    </tr><tr>
+      <td><div class="person-name-cell"><div class="person-avatar av-miriam">MI</div><strong>Miriam</strong></div></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td><span class="cp-zero">—</span></td>
+      <td style="font-weight:600;color:#555">—</td>
+    </tr></tbody>
+    </table>
+  </div>
+
 </div>
+
 <div id="modal-root"></div>
 
 <script>
-const API = 'https://script.google.com/macros/s/AKfycbwlOGMMHbz8cyFuBysK4mU_bhkYwD47QTRcyi7MN84aJEergELQG_YsB6hhBYX7YXZq/exec';
-const PERSONS = ['Lukas','Caro','Simon','Miriam'];
-const CATS = ['Büdenbender','GLS','Mieter','Sonstiges'];
-const STATUS_LIST = ['offen','bearbeitung','erledigt'];
-let tasks = [];
-let cbCounter = 0;
+const API='https://script.google.com/macros/s/AKfycbwlOGMMHbz8cyFuBysK4mU_bhkYwD47QTRcyi7MN84aJEergELQG_YsB6hhBYX7YXZq/exec';
+const PERSONS=['Lukas','Caro','Simon','Miriam'];
+const CATS=['Büdenbender','GLS','Mieter','Sonstiges'];
+const STATUS_LIST=['offen','bearbeitung','erledigt'];
+const PERSON_COLOR={Lukas:'lukas',Caro:'caro',Simon:'simon',Miriam:'miriam'};
+let tasks=[];
+let cbCounter=0;
 
 function setSyncing(v,msg){
   const el=document.getElementById('sync-ind');
@@ -119,65 +280,80 @@ function showErr(msg){
     ?`<div class="err-bar"><i class="ti ti-alert-circle"></i>${escH(msg)}</div>`:'';
 }
 
-// JSONP helper — avoids CORS entirely
 function jsonp(params){
   return new Promise((resolve,reject)=>{
     const cbName='_cb'+(++cbCounter);
     const url=API+'?callback='+cbName+'&'+new URLSearchParams(params).toString();
     const script=document.createElement('script');
-    const timer=setTimeout(()=>{
-      cleanup();reject(new Error('Timeout — Google Script antwortet nicht'));
-    },15000);
-    window[cbName]=function(data){
-      cleanup();
-      if(data&&data.error) reject(new Error(data.error));
-      else resolve(data);
-    };
+    const timer=setTimeout(()=>{cleanup();reject(new Error('Timeout — Google Script antwortet nicht'));},15000);
+    window[cbName]=function(data){cleanup();if(data&&data.error)reject(new Error(data.error));else resolve(data);};
     function cleanup(){clearTimeout(timer);delete window[cbName];script.remove();}
     script.onerror=()=>{cleanup();reject(new Error('Netzwerkfehler'));};
     script.src=url;
     document.head.appendChild(script);
   });
 }
+const apiCall=jsonp;
 
 async function loadTasks(){
   setSyncing(true,'Laden...');showErr('');
   try{
     const d=await jsonp({action:'getTasks'});
     tasks=d.tasks||[];
-    renderStats();renderList();
+    renderAll();
   }catch(e){
-    showErr('Verbindung fehlgeschlagen: '+e.message+' — Bitte Script-URL und Deployment prüfen.');
-    document.getElementById('task-list').innerHTML='<div class="empty"><i class="ti ti-wifi-off" style="font-size:28px;display:block;margin:0 auto 10px"></i>Keine Verbindung zu Google Sheets.</div>';
+    showErr('Verbindung fehlgeschlagen: '+e.message);
+    document.getElementById('task-list').innerHTML='<div class="empty"><i class="ti ti-wifi-off" style="font-size:30px;display:block;margin:0 auto 10px"></i>Keine Verbindung zu Google Sheets.</div>';
   }
   setSyncing(false);
 }
 
-async function apiCall(params){
-  return jsonp(params);
-}
+function renderAll(){renderStats();renderList();renderPersonTable();}
 
 function genId(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function escH(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmtDate(d){
   if(!d)return'';
-  const dt=new Date(d);
-  if(isNaN(dt))return String(d);
+  const dt=new Date(d);if(isNaN(dt))return String(d);
   return dt.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
 }
 function isOv(d,status){if(!d||status==='erledigt')return false;return new Date(d)<new Date();}
 function catClass(c){return'badge '+({Büdenbender:'bc-b',GLS:'bc-g',Mieter:'bc-m',Sonstiges:'bc-s'}[c]||'bc-s');}
 function statusClass(s){return'badge '+({offen:'bs-o',bearbeitung:'bs-b',erledigt:'bs-e'}[s]||'bs-o');}
 function statusLabel(s){return s==='bearbeitung'?'In Bearbeitung':s.charAt(0).toUpperCase()+s.slice(1);}
+function personChip(p){
+  const c=PERSON_COLOR[p]||'lukas';
+  return`<span class="person-chip pc-${c}"><span class="dot"></span>${p}</span>`;
+}
 
 function renderStats(){
   const o=tasks.filter(t=>t.status==='offen').length;
   const b=tasks.filter(t=>t.status==='bearbeitung').length;
   const e=tasks.filter(t=>t.status==='erledigt').length;
   document.getElementById('stats').innerHTML=`
-    <div class="stat-card"><div class="stat-label">Offen</div><div class="stat-num" style="color:#b91c1c">${o}</div></div>
-    <div class="stat-card"><div class="stat-label">In Bearbeitung</div><div class="stat-num" style="color:#92400e">${b}</div></div>
-    <div class="stat-card"><div class="stat-label">Erledigt</div><div class="stat-num" style="color:#166534">${e}</div></div>`;
+    <div class="stat-card"><div class="stat-icon red"><i class="ti ti-circle-dot"></i></div><div class="stat-info"><div class="stat-num" style="color:#dc2626">${o}</div><div class="stat-label">Offen</div></div></div>
+    <div class="stat-card"><div class="stat-icon amber"><i class="ti ti-progress"></i></div><div class="stat-info"><div class="stat-num" style="color:#d97706">${b}</div><div class="stat-label">In Bearbeitung</div></div></div>
+    <div class="stat-card"><div class="stat-icon green"><i class="ti ti-circle-check"></i></div><div class="stat-info"><div class="stat-num" style="color:#16a34a">${e}</div><div class="stat-label">Erledigt</div></div></div>`;
+}
+
+function renderPersonTable(){
+  const tbody=document.getElementById('person-table-body');
+  const rows=PERSONS.map(p=>{
+    const ptasks=tasks.filter(t=>(t.persons||[]).includes(p));
+    const o=ptasks.filter(t=>t.status==='offen').length;
+    const b=ptasks.filter(t=>t.status==='bearbeitung').length;
+    const e=ptasks.filter(t=>t.status==='erledigt').length;
+    const total=ptasks.length;
+    const c=PERSON_COLOR[p];
+    return`<tr>
+      <td><div class="person-name-cell"><div class="person-avatar av-${c}">${p.slice(0,2).toUpperCase()}</div><strong>${p}</strong></div></td>
+      <td>${o?`<span class="count-pill cp-o">${o}</span>`:`<span class="cp-zero">—</span>`}</td>
+      <td>${b?`<span class="count-pill cp-b">${b}</span>`:`<span class="cp-zero">—</span>`}</td>
+      <td>${e?`<span class="count-pill cp-e">${e}</span>`:`<span class="cp-zero">—</span>`}</td>
+      <td style="font-weight:600;color:#555">${total||'—'}</td>
+    </tr>`;
+  }).join('');
+  tbody.innerHTML=rows;
 }
 
 function renderList(){
@@ -192,26 +368,30 @@ function renderList(){
     if(a.deadline)return-1;if(b.deadline)return 1;return 0;
   });
   const el=document.getElementById('task-list');
-  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-clipboard-list" style="font-size:30px;display:block;margin:0 auto 10px"></i>Keine Aufgaben gefunden</div>';return;}
+  if(!list.length){el.innerHTML='<div class="empty"><i class="ti ti-clipboard-list" style="font-size:32px;display:block;margin:0 auto 12px"></i>Keine Aufgaben gefunden</div>';return;}
   el.innerHTML=list.map(t=>{
     const ov=isOv(t.deadline,t.status);
     const cl=t.category==='Sonstiges'&&t.catDesc?`Sonstiges: ${t.catDesc}`:t.category;
     const cc=(t.comments||[]).length,ac=(t.attachments||[]).length;
+    const accentClass='accent-'+t.status;
     return`<div class="task-card${t.status==='erledigt'?' done':''}" onclick="openDetail('${t.id}')">
-      <div class="task-top">
+      <div class="task-card-accent ${accentClass}"></div>
+      <div class="task-card-body">
         <div class="task-title">${escH(t.title)}</div>
-        <div class="task-actions" onclick="event.stopPropagation()">
+        <div class="task-meta">
+          <span class="${catClass(t.category)}">${escH(cl)}</span>
+          <span class="${statusClass(t.status)}">${statusLabel(t.status)}</span>
+          ${(t.persons||[]).map(p=>personChip(p)).join('')}
+          ${t.deadline?`<span class="dl${ov?' ov':''}"><i class="ti ti-calendar" style="font-size:11px"></i>${fmtDate(t.deadline)}${ov?' ⚠':''}</span>`:''}
+          ${cc?`<span class="meta-icon"><i class="ti ti-message" style="font-size:11px"></i>${cc}</span>`:''}
+          ${ac?`<span class="meta-icon"><i class="ti ti-paperclip" style="font-size:11px"></i>${ac}</span>`:''}
+        </div>
+      </div>
+      <div class="task-card-right" onclick="event.stopPropagation()">
+        <div class="task-actions">
           <button class="btn-icon" onclick="openEdit('${t.id}')" title="Bearbeiten"><i class="ti ti-edit"></i></button>
           <button class="btn-icon" onclick="confirmDelete('${t.id}')" title="Löschen"><i class="ti ti-trash"></i></button>
         </div>
-      </div>
-      <div class="task-meta">
-        <span class="${catClass(t.category)}">${escH(cl)}</span>
-        <span class="${statusClass(t.status)}">${statusLabel(t.status)}</span>
-        ${(t.persons||[]).map(p=>`<span class="bp">${p}</span>`).join('')}
-        ${t.deadline?`<span class="dl${ov?' ov':''}"><i class="ti ti-calendar" style="font-size:11px"></i>${fmtDate(t.deadline)}${ov?' ⚠':''}</span>`:''}
-        ${cc?`<span class="meta-icon"><i class="ti ti-message" style="font-size:11px"></i>${cc}</span>`:''}
-        ${ac?`<span class="meta-icon"><i class="ti ti-paperclip" style="font-size:11px"></i>${ac}</span>`:''}
       </div>
     </div>`;
   }).join('');
@@ -228,7 +408,11 @@ function showForm(t){
       <h2>${t?'Aufgabe bearbeiten':'Neue Aufgabe erstellen'}</h2>
       <div class="fg"><label>Titel / Beschreibung</label><textarea id="f-title" rows="2">${escH(t?t.title:'')}</textarea></div>
       <div class="fg"><label>Verantwortliche Personen</label>
-        <div class="person-grid" id="pgrid">${PERSONS.map(p=>`<button type="button" class="pbtn${ps.includes(p)?' on':''}" onclick="this.classList.toggle('on')">${p}</button>`).join('')}</div>
+        <div class="person-grid" id="pgrid">${PERSONS.map(p=>{
+          const c=PERSON_COLOR[p];
+          const on=ps.includes(p);
+          return`<button type="button" class="pbtn${on?' on-'+c:''}" onclick="togglePbtn(this,'${c}')">${p}<span class="dot"></span></button>`;
+        }).join('')}</div>
       </div>
       <div class="fg"><label>Kategorie</label>
         <select id="f-cat" onchange="document.getElementById('f-cdwrap').style.display=this.value==='Sonstiges'?'block':'none'">
@@ -253,16 +437,20 @@ function showForm(t){
   </div>`;
 }
 
+function togglePbtn(btn,color){
+  const wasOn=btn.className.includes('on-');
+  btn.className='pbtn'+(wasOn?'':' on-'+color);
+}
+
 async function saveTask(existingId){
   const title=document.getElementById('f-title').value.trim();
   if(!title){alert('Bitte Titel eingeben');return;}
-  const persons=Array.from(document.querySelectorAll('#pgrid .pbtn.on')).map(b=>b.textContent);
+  const persons=Array.from(document.querySelectorAll('#pgrid .pbtn[class*="on-"]')).map(b=>b.textContent.replace(/\s/g,'').replace(/[^A-Za-züäöÜÄÖ]/g,''));
   const cat=document.getElementById('f-cat').value;
   const catDesc=cat==='Sonstiges'?document.getElementById('f-catdesc').value.trim():'';
   const deadline=document.getElementById('f-dl').value;
   const status=document.getElementById('f-status').value;
-  const btn=document.getElementById('save-btn');
-  btn.disabled=true;
+  const btn=document.getElementById('save-btn');btn.disabled=true;
   const task=existingId
     ?{...tasks.find(t=>t.id===existingId),title,persons,category:cat,catDesc,deadline,status}
     :{id:genId(),title,persons,category:cat,catDesc,deadline,status,comments:[],attachments:[],createdAt:new Date().toISOString()};
@@ -270,7 +458,7 @@ async function saveTask(existingId){
   try{
     await apiCall({action:'saveTask',task:JSON.stringify(task)});
     if(existingId){const i=tasks.findIndex(t=>t.id===existingId);tasks[i]=task;}else tasks.push(task);
-    closeModal();renderStats();renderList();
+    closeModal();renderAll();
   }catch(e){showErr('Speichern fehlgeschlagen: '+e.message);btn.disabled=false;}
   setSyncing(false);
 }
@@ -280,7 +468,7 @@ async function confirmDelete(id){
   setSyncing(true,'Löschen...');showErr('');
   try{
     await apiCall({action:'deleteTask',id});
-    tasks=tasks.filter(t=>t.id!==id);closeModal();renderStats();renderList();
+    tasks=tasks.filter(t=>t.id!==id);closeModal();renderAll();
   }catch(e){showErr('Löschen fehlgeschlagen: '+e.message);}
   setSyncing(false);
 }
@@ -291,18 +479,18 @@ function openDetail(id){
   const cl=t.category==='Sonstiges'&&t.catDesc?`Sonstiges: ${t.catDesc}`:t.category;
   document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px">
-        <div style="font-size:16px;font-weight:600;flex:1;line-height:1.4">${escH(t.title)}</div>
-        <button class="btn-icon" onclick="closeModal()" style="font-size:18px;flex-shrink:0"><i class="ti ti-x"></i></button>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:14px">
+        <div style="font-size:17px;font-weight:700;flex:1;line-height:1.4;letter-spacing:-0.3px">${escH(t.title)}</div>
+        <button class="btn-icon" onclick="closeModal()" style="font-size:19px;flex-shrink:0"><i class="ti ti-x"></i></button>
       </div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
         <span class="${catClass(t.category)}">${escH(cl)}</span>
         <span class="${statusClass(t.status)}">${statusLabel(t.status)}</span>
-        ${(t.persons||[]).map(p=>`<span class="bp">${p}</span>`).join('')}
+        ${(t.persons||[]).map(p=>personChip(p)).join('')}
         ${t.deadline?`<span class="dl${ov?' ov':''}"><i class="ti ti-calendar" style="font-size:11px"></i>${fmtDate(t.deadline)}</span>`:''}
       </div>
       <div class="fg"><label>Status ändern</label>
-        <select onchange="quickStatus('${t.id}',this.value)" style="width:200px">
+        <select onchange="quickStatus('${t.id}',this.value)" style="width:210px">
           ${STATUS_LIST.map(s=>`<option value="${s}"${t.status===s?' selected':''}>${statusLabel(s)}</option>`).join('')}
         </select>
       </div>
@@ -310,19 +498,19 @@ function openDetail(id){
       <div class="sec-label"><i class="ti ti-message" style="font-size:13px"></i>Kommentare (${(t.comments||[]).length})</div>
       <div id="d-comments">${renderComments(t)}</div>
       <div class="row-input">
-        <select id="d-ca" style="width:95px">${PERSONS.map(p=>`<option>${p}</option>`).join('')}</select>
-        <input type="text" id="d-ct" placeholder="Kommentar..." style="flex:1;min-width:120px" onkeydown="if(event.key==='Enter')addComment('${t.id}')">
-        <button class="btn btn-primary" onclick="addComment('${t.id}')" style="padding:6px 12px"><i class="ti ti-send" style="font-size:15px"></i></button>
+        <select id="d-ca" style="width:100px">${PERSONS.map(p=>`<option>${p}</option>`).join('')}</select>
+        <input type="text" id="d-ct" placeholder="Kommentar..." style="flex:1;min-width:100px" onkeydown="if(event.key==='Enter')addComment('${t.id}')">
+        <button class="btn btn-primary" onclick="addComment('${t.id}')" style="padding:7px 12px"><i class="ti ti-send" style="font-size:15px"></i></button>
       </div>
       <hr class="divider">
       <div class="sec-label"><i class="ti ti-paperclip" style="font-size:13px"></i>Anhänge (${(t.attachments||[]).length})</div>
       <div id="d-att">${renderAttachments(t)}</div>
       <div class="row-input">
         <input type="text" id="d-an" placeholder="Name" style="width:130px">
-        <input type="text" id="d-au" placeholder="Link (OneDrive, Google Drive...)" style="flex:1;min-width:120px">
-        <button class="btn btn-primary" onclick="addAttachment('${t.id}')" style="padding:6px 12px"><i class="ti ti-plus" style="font-size:15px"></i></button>
+        <input type="text" id="d-au" placeholder="Link (OneDrive, Google Drive...)" style="flex:1;min-width:100px">
+        <button class="btn btn-primary" onclick="addAttachment('${t.id}')" style="padding:7px 12px"><i class="ti ti-plus" style="font-size:15px"></i></button>
       </div>
-      <div class="modal-btns" style="margin-top:1rem">
+      <div class="modal-btns" style="margin-top:1.25rem">
         <button class="btn btn-secondary" onclick="openEdit('${t.id}')"><i class="ti ti-edit" style="font-size:14px"></i>Bearbeiten</button>
         <button class="btn btn-danger" onclick="confirmDelete('${t.id}')"><i class="ti ti-trash" style="font-size:14px"></i>Löschen</button>
       </div>
@@ -331,17 +519,17 @@ function openDetail(id){
 }
 
 function renderComments(t){
-  if(!(t.comments||[]).length)return'<div style="font-size:13px;color:#aaa;padding:2px 0 8px">Noch keine Kommentare</div>';
+  if(!(t.comments||[]).length)return'<div style="font-size:13px;color:#bbb;padding:2px 0 10px">Noch keine Kommentare</div>';
   return(t.comments||[]).map(c=>`<div class="comment">
-    <div class="comment-author">${escH(c.author)} &middot; ${new Date(c.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+    <div class="comment-author">${personChip(c.author)} <span style="font-weight:400;color:#aaa;font-size:11px;margin-left:4px">${new Date(c.ts).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div>
     <div class="comment-text">${escH(c.text)}</div>
   </div>`).join('');
 }
 
 function renderAttachments(t){
-  if(!(t.attachments||[]).length)return'<div style="font-size:13px;color:#aaa;padding:2px 0 8px">Keine Anhänge</div>';
+  if(!(t.attachments||[]).length)return'<div style="font-size:13px;color:#bbb;padding:2px 0 10px">Keine Anhänge</div>';
   return(t.attachments||[]).map((a,i)=>`<div class="attach-item">
-    <i class="ti ti-link" style="font-size:13px;color:#aaa;flex-shrink:0"></i>
+    <i class="ti ti-link" style="font-size:13px;color:#bbb;flex-shrink:0"></i>
     <a href="${escH(a.url)}" target="_blank" rel="noopener">${escH(a.name||a.url)}</a>
     <button class="btn-icon" onclick="removeAttachment('${t.id}',${i})" title="Entfernen"><i class="ti ti-x" style="font-size:13px"></i></button>
   </div>`).join('');
@@ -350,7 +538,7 @@ function renderAttachments(t){
 async function quickStatus(id,status){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   t.status=status;setSyncing(true,'Speichern...');showErr('');
-  try{await apiCall({action:'saveTask',task:JSON.stringify(t)});renderStats();renderList();}
+  try{await apiCall({action:'saveTask',task:JSON.stringify(t)});renderAll();}
   catch(e){showErr('Fehler: '+e.message);}
   setSyncing(false);
 }
@@ -387,8 +575,7 @@ async function addAttachment(id){
 
 async function removeAttachment(id,idx){
   const t=tasks.find(x=>x.id===id);if(!t)return;
-  t.attachments.splice(idx,1);
-  setSyncing(true,'Speichern...');showErr('');
+  t.attachments.splice(idx,1);setSyncing(true,'Speichern...');showErr('');
   try{await apiCall({action:'saveTask',task:JSON.stringify(t)});document.getElementById('d-att').innerHTML=renderAttachments(t);}
   catch(e){showErr('Fehler: '+e.message);}
   setSyncing(false);
@@ -396,5 +583,6 @@ async function removeAttachment(id,idx){
 
 loadTasks();
 </script>
-</body>
-</html>
+
+
+</body></html>
